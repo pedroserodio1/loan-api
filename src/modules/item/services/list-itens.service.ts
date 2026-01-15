@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../../../db/client";
 import { itens, category, loans } from "../../../db/schema";
+import { AppError } from "../../../shared/AppError/AppError";
 
 export async function listItemService() {
   try {
@@ -11,7 +12,6 @@ export async function listItemService() {
 
     return item;
   } catch (e: any) {
-    console.error(e);
     throw e;
   }
 }
