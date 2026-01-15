@@ -15,7 +15,6 @@ export async function createItemService(input: createItemDTO) {
       
     return item;
   } catch (e: any) {
-    console.error(e);
     throw e;
   }
 }
