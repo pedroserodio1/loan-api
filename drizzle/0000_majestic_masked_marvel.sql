@@ -3,7 +3,8 @@ CREATE TABLE "contacts" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"name" text NOT NULL,
 	"note" text,
-	"created_at" timestamp DEFAULT now() NOT NULL
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"update_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "itens" (
@@ -12,6 +13,7 @@ CREATE TABLE "itens" (
 	"description" text,
 	"category" "category",
 	"created_at" timestamp DEFAULT now() NOT NULL,
+	"update_at" timestamp DEFAULT now() NOT NULL,
 	"archived" boolean DEFAULT false NOT NULL
 );
 --> statement-breakpoint
@@ -22,7 +24,9 @@ CREATE TABLE "loans" (
 	"loaned_at" timestamp NOT NULL,
 	"expected_return_at" timestamp NOT NULL,
 	"returned_at" timestamp,
-	"days_loaned" integer NOT NULL
+	"days_loaned" integer NOT NULL,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"update_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 ALTER TABLE "loans" ADD CONSTRAINT "loans_item_id_itens_id_fk" FOREIGN KEY ("item_id") REFERENCES "public"."itens"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint

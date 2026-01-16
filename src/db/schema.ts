@@ -25,6 +25,10 @@ export const itens = pgTable("itens", {
   description: text("description"),
   category: category(),
   created_at: timestamp("created_at").defaultNow().notNull(),
+  update_at: timestamp("update_at")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
   archived: boolean("archived").default(false).notNull(),
 });
 
@@ -33,6 +37,10 @@ export const contacts = pgTable("contacts", {
   name: text("name").notNull(),
   note: text("note"),
   created_at: timestamp("created_at").defaultNow().notNull(),
+  update_at: timestamp("update_at")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
 });
 
 export const loans = pgTable(
@@ -49,6 +57,11 @@ export const loans = pgTable(
     expected_return_at: timestamp().notNull(),
     returned_at: timestamp(),
     days_loaned: integer().notNull(),
+    created_at: timestamp("created_at").defaultNow().notNull(),
+    update_at: timestamp("update_at")
+      .defaultNow()
+      .notNull()
+      .$onUpdate(() => new Date()),
   },
   (table) => ({
     uniqActiveLoanPerItem: uniqueIndex("uniq_active_loan_per_item")

@@ -1,8 +1,8 @@
 import { db } from "../../../db/client";
 import { itens, category } from "../../../db/schema";
-import { createItemDTO } from "../DTO/createItemDTO";
+import { CreateItemDTO } from "../schemas/create-item.schema";
 
-export async function createItemService(input: createItemDTO) {
+export async function createItemService(input: CreateItemDTO) {
   try {
     const [item] = await db
       .insert(itens)
