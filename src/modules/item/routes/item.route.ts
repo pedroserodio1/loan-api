@@ -9,7 +9,6 @@ import {
 import { createItemSchema } from "../schemas/create-item.schema";
 import { idParamSchema } from "../schemas/id-param.schema";
 import { updateItemSchema } from "../schemas/update-item.schema";
-import { ZodTypeProvider } from "fastify-type-provider-zod";
 
 export async function itemRoutes(app: FastifyInstance) {
   app.post(

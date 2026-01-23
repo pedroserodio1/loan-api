@@ -1,5 +1,6 @@
 import Fastify, { FastifyError } from "fastify";
 import { itemRoutes } from "./modules/item/routes/item.route";
+import { contactRoutes } from "./modules/contact/routes/contact.route";
 import "dotenv/config";
 import { AppError } from "./shared/AppError/AppError";
 import {
@@ -14,6 +15,7 @@ app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
 app.register(itemRoutes, { prefix: "/item" });
+app.register(contactRoutes, { prefix: "/contact" });
 
 app.setErrorHandler((error, request, reply) => {
   if (error instanceof AppError) {
